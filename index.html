@@ -122,9 +122,11 @@ i { font-style: normal; }
 .lien { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration-line: underline; text-decoration-color: transparent; transition: text-decoration-color var(--dur-short) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .bouton:hover { background: var(--papier); } .lien:hover { text-decoration-color: currentColor; } }
 .marque { font: 400 1.75rem/1 var(--font-display); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
-.barre .entrer { min-height: 44px; padding: 0 18px; border-radius: var(--radius-card); background: var(--vert); color: var(--papier); font-weight: 700; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+/* Petit à l'œil, 44 px sous le doigt. */
+.barre .entrer { position: relative; min-height: 34px; padding: 0 12px; border: 2px solid var(--vert); border-radius: 10px; font-size: 0.9375rem; font-weight: 700; text-decoration: none; }
+.barre .entrer::after { content: ""; position: absolute; inset: -7px; }
 .barre .entrer:active { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) { .barre .entrer:hover { background: var(--vert-2); } }
+@media (hover: hover) and (pointer: fine) { .barre .entrer:hover { background: var(--vert); color: var(--papier); } }
 
 /* ---------- Une scène ---------- */
 .scene { position: relative; overflow: clip; background: var(--fond); color: var(--encre); --color-focus: var(--encre); }
