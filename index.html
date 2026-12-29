@@ -122,6 +122,9 @@ i { font-style: normal; }
 .lien { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration-line: underline; text-decoration-color: transparent; transition: text-decoration-color var(--dur-short) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .bouton:hover { background: var(--papier); } .lien:hover { text-decoration-color: currentColor; } }
 .marque { font: 400 1.75rem/1 var(--font-display); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+.barre .entrer { min-height: 44px; padding: 0 18px; border-radius: var(--radius-card); background: var(--vert); color: var(--papier); font-weight: 700; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.barre .entrer:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .barre .entrer:hover { background: var(--vert-2); } }
 
 /* ---------- Une scène ---------- */
 .scene { position: relative; overflow: clip; background: var(--fond); color: var(--encre); --color-focus: var(--encre); }
@@ -327,7 +330,7 @@ document.documentElement.classList.add('js');
 <header class="scene mots depart" id="depart" data-fond="rose">
   <nav class="barre" aria-label="Principale">
     <a class="marque" href="#depart">Ma carte</a>
-    <a class="lien" href="/patron" data-lien="espace">Espace patron</a>
+    <a class="lien entrer" href="/patron" data-lien="espace">Me connecter</a>
   </nav>
   <h1 class="visually-hidden">Votre client s’en va. <span lang="ar-TN" dir="rtl">مشى للّي قدّامك.</span></h1>
   <div class="mot" aria-hidden="true">
@@ -443,7 +446,7 @@ document.documentElement.classList.add('js');
     <a class="lien" href="/conditions">Conditions</a>
     <a class="lien" href="/confidentialite">Confidentialité</a>
     <a class="lien" href="/contact">Contact</a>
-    <a class="lien" href="/patron" data-lien="espace">Espace patron</a>
+    <a class="lien" href="/patron" data-lien="espace">Me connecter</a>
   </nav>
 </footer>
 
