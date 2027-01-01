@@ -257,6 +257,7 @@ html:not([data-jours="30"]) .un-mois { display: none; }
 /* Les réglages et le bouton sont sur la même grille : tout tient sous le pouce, sans quitter le personnage des yeux. */
 .habiller .rue { padding-block: 16px max(18px, env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) 136px; gap: 14px 12px; color: var(--papier); }
 .reglages { display: contents; }
+.habiller fieldset { grid-column: 1 / -1; }
 .habiller .bouton { align-self: end; min-height: 52px; padding-inline: 12px; }
 html:not(.js) .reglages { display: none; }
 .champ { display: grid; gap: 6px; align-content: start; margin: 0; padding: 0; border: 0; min-width: 0; font-weight: 700; }
@@ -269,18 +270,13 @@ html:not(.js) .reglages { display: none; }
 .teintes label::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--papier); transition: transform var(--dur-micro) var(--ease-out); }
 .teintes input:checked + label::before { transform: scale(0.74); box-shadow: 0 0 0 4px var(--vert), 0 0 0 8px var(--papier); }
 .teintes input:focus-visible + label { outline: 3px solid var(--papier); outline-offset: -1px; border-radius: 12px; }
-.pas { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
-.pas button { height: 48px; border: 2px solid var(--papier); border-radius: var(--radius-card); background: none; color: inherit; font: 700 1.5rem/1 var(--font-body); cursor: pointer; transition: transform var(--dur-micro) var(--ease-out); }
-.pas button:active { transform: scale(0.94); }
-.pas button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
-.pas button:disabled { opacity: 0.4; cursor: not-allowed; }
-.pas output { font: 700 1.5rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
 @media (min-width: 60.01rem) {
-  .habiller .jeu { min-height: 310px; } .grand { width: 100px; margin-right: 46vw; }
-  .habiller .rue { grid-template-columns: 300px 148px minmax(0, 1fr) auto; column-gap: 32px; }
+  .habiller .jeu { min-height: 310px; } .grand { width: 100px; }
+  .habiller .rue { grid-template-columns: 300px minmax(0, 360px) auto; justify-content: space-between; column-gap: 40px; }
+  .habiller fieldset { grid-column: auto; }
   .teintes label { width: 44px; } .teintes label::before { width: 34px; height: 34px; } .champ input[type="text"] { height: 48px; } .habiller .bouton { min-height: 48px; padding-inline: 40px; }
 }
-@media (max-width: 24rem) { .habiller .rue { grid-template-columns: minmax(0, 1fr) 124px; } .teintes label { width: 31px; } .teintes label::before { width: 25px; height: 25px; } .pas { grid-template-columns: 42px 1fr 42px; } }
+@media (max-width: 24rem) { .habiller .rue { grid-template-columns: minmax(0, 1fr) 124px; } .teintes label { width: 31px; } .teintes label::before { width: 25px; height: 25px; } }
 @media (max-width: 21.5rem) { .habiller .rue { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 9. Le cadeau d'abord ---------- */
@@ -384,13 +380,10 @@ document.documentElement.classList.add('js');
   <div class="rue"><p class="fort">Café, coiffeur, boulangerie, lavage.</p></div>
 </section>
 
-<section class="scene" id="voisins" data-fond="rose">
-  <h2 class="duo"><span class="fr" style="--l:6.88">Qui revient ?</span> <span class="ar" style="--l:3.27" lang="ar-TN" dir="rtl">توّا تعرف.</span></h2>
-  <div class="jeu">
-    <ul class="fenetres" aria-label="Exemple : ce que vous voyez de vos clients"><li><b>Sami</b> <span>aujourd’hui</span></li><li><b>Ines</b> <span>hier</span></li><li class="absent"><b>Karim</b> <span>24 jours</span></li><li><b>Leïla</b> <span>hier</span></li><li class="absent"><b>Mounir</b> <span>31 jours</span></li><li><b>Olfa</b> <span>3 jours</span></li></ul>
-    <p class="exemple" aria-hidden="true">Exemple</p>
-  </div>
-  <div class="rue"><p class="fort">Vous voyez qui ne vient plus.</p><p>Vous pouvez lui écrire, s’il a accepté vos offres.</p></div>
+<section class="scene" id="promo" data-fond="vert">
+  <h2 class="duo"><span class="fr" style="--l:7.3">Promo reçue.</span> <span class="ar" style="--l:3.2" lang="ar-TN" dir="rtl">هاو جاي!</span></h2>
+  <div class="jeu"><p class="visually-hidden">Exemple : le téléphone d’un client affiche « Café Yasmine. Ce soir, 2 cafés pour le prix d’un. » Il court au café.</p></div>
+  <div class="rue"><p class="fort">Votre promo s’affiche sur son téléphone.</p><p>Le message est déjà prêt. Une fois par mois, aux clients qui ont accepté vos offres.</p></div>
 </section>
 
 <section class="scene habiller" id="habiller" data-fond="papier">
@@ -407,7 +400,6 @@ document.documentElement.classList.add('js');
   <div class="rue">
     <form class="reglages" id="reglages">
       <fieldset class="champ"><legend>Couleur</legend><div class="teintes" id="teintes"></div></fieldset>
-      <div class="champ"><span id="r-but-nom">Tampons</span><div class="pas"><button type="button" data-pas="-1" aria-label="Un tampon de moins">−</button><output id="r-but" aria-labelledby="r-but-nom">10</output><button type="button" data-pas="1" aria-label="Un tampon de plus">+</button></div></div>
       <div class="champ champ-nom"><label for="r-nom">Votre commerce</label><input id="r-nom" name="nom" type="text" maxlength="30" dir="auto" autocomplete="organization" enterkeyhint="done" value="Café Yasmine"></div>
     </form>
     <a class="bouton je-la-veux" href="/patron/creer" data-lien="creer">Je la veux</a>
@@ -419,7 +411,7 @@ document.documentElement.classList.add('js');
   <div class="jeu"><p class="offert" id="offert"><b>0</b> <span class="dt">DT</span> <span class="quand">le 1er mois</span></p></div>
   <div class="rue">
     <!-- Le prix et la durée gratuite viennent de .env : PRIX_MENSUEL et JOURS_ESSAI. -->
-    <p class="ensuite" style="--chiffres:2"><b id="montant">49</b> <span class="dt" id="dt">DT</span> <span class="mois">par mois et par commerce, ensuite</span></p>
+    <p class="ensuite" style="--chiffres:2"><b id="montant">15</b> <span class="dt" id="dt">DT</span> <span class="mois">par mois et par commerce, ensuite</span></p>
     <div class="acheter"><a class="bouton" href="/patron/creer" data-lien="creer">Commencer mon mois gratuit</a><p>Vous nous payez directement, sans carte bancaire.</p></div>
   </div>
 </section>
@@ -1005,9 +997,13 @@ const parcours = new Scene('parcours', {
   vie() { if (this.colle) { const r = this.el.getBoundingClientRect(); this.avancer(borne(-r.top / (r.height - this.plateau.clientHeight || 1))); } },
 });
 
-/* ---------------------------------------------------------------- 6. Quatre boutiques de la même rue */
+/* ---------------------------------------------------------------- 6. Une boutique, quatre métiers */
 new Scene('metiers', {
+  fige: 1.2,
   monter() {
+    // Une seule boutique : toutes les deux secondes et demie, elle change de métier.
+    const N = [['Café', 'قهوة'], ['Coiffeur', 'حجّام'], ['Boulangerie', 'كوشة'], ['Lavage', 'كراهب']], M = [[ROSE, VERT, PAPIER], [PALE, ROSE2, PAPIER], [ROSE3, VERT2, PALE], [ROSE, PAPIER, ROSE2]], E = [VERT, '#EC2020', VERT, VERT2];
+    this.boutique = this.acteur({ b: 20, max: 1.06, dessin: (a) => { const i = this.i || 0; D.boutique(50 - a.l, 30 - a.h, 2 * a.l - 100, a.h - 30, N[i], M[i][0], M[i][1], M[i][2], { enseigne: E[i] }); } });
     const saut = (a, t) => Math.abs(sinus(t * 4.2)) * 20 + bond(a);
     this.gens = [
       this.acteur({ l: 210, dessin: (a, t) => D.perso(0, 0, 1, { t, tablier: ROSE, humeur: 'fete', saut: saut(a, t), g: [-96, -30], d: [104, -56], tientR: sinus(t * 4) * 0.08, tient: () => { const x = D.ctx(); x.fillStyle = ROSE2; x.beginPath(); x.ellipse(0, -6, 62, 11, 0, 0, D.TAU); x.fill(); D.tasse(0, -36, 1.3, VERT2, VERT, t); } }) }),
@@ -1020,61 +1016,75 @@ new Scene('metiers', {
       } })];
   },
   placer(s) {
-    const { W, jeu, sol, tel } = s, n = tel ? 2 : 4, e = tel ? 0 : s.marge, l = (W - 2 * e) / n, etage = tel ? jeu.h / 2 : jeu.h; this.S = [];
-    this.gens.forEach((a, i) => { const col = i % n, base = tel && i < 2 ? jeu.y + etage - 26 : sol, h = Math.min(etage * (tel ? 0.88 : 0.98), 860), w = Math.min(l * 0.93, h * 1.02), cx = e + l * (col + 0.5); this.S.push({ x: cx - w / 2, y: base - h, w, h, base }); const sc = Math.min(h * 0.62 / 420, w / 430); Object.assign(a, { x: cx + (i === 3 ? 0 : w * 0.02), y: base + (tel && i < 2 ? 18 : 26), s: i === 3 ? sc * 0.86 : sc }); });
+    const { W, jeu, sol, tel } = s, h = Math.min(jeu.h * (tel ? 0.94 : 1), tel ? 1180 : 900), lb = Math.min((W - (tel ? 110 : 2 * s.marge)) / 2, h * (tel ? 0.62 : 0.72));
+    Object.assign(this.boutique, { x: W / 2, y: sol + 6, l: lb + 50, h: h + 30 }); this.pied = sol + 34;
+    this.gens.forEach((a, i) => { a.grand = Math.min(h * 0.62 / 420, lb * 2 / 520) * (i === 3 ? 0.9 : 1); Object.assign(a, { x: W / 2 - lb * (i === 3 ? 0.1 : 0.16), y: this.pied, s: a.grand, max: a.grand * 1.08 }); });
+    this.i = 0; this.vie(s, this.fige);
   },
-  decor() {
-    const { W, H, sol, tel, jeu, S } = this; D.fond(PAPIER, W, H); D.zellige(PALE, 216, 0, 0, W, sol);
-    const N = [['Café', 'قهوة'], ['Coiffeur', 'حجّام'], ['Boulangerie', 'كوشة'], ['Lavage', 'كراهب']], M = [[ROSE, VERT, PAPIER], [PALE, ROSE2, PAPIER], [ROSE3, VERT2, PALE], [ROSE, PAPIER, ROSE2]];
-    S.forEach((b, i) => { if (tel && i === 2) { D.rr(-40, S[0].base, W + 80, 40, 8, ROSE3, { t: 3 }); } D.boutique(b.x, b.y, b.w, b.h, N[i], M[i][0], M[i][1], M[i][2]); }); D.route(sol, W, H);
+  decor() { const { W, H, sol } = this; D.fond(PAPIER, W, H); D.zellige(PALE, 216, 0, 0, W, sol); D.route(sol, W, H); },
+  /** Le métier change d'un coup, avec un petit rebond, comme un tampon. */
+  vie(s, t) {
+    const i = Math.floor(t / 2.5) % 4, c = t % 2.5, q = borne(c / 0.45), z = 1 + (calme ? 0 : Math.exp(-q * 4) * sinus(q * 9) * 0.07 * (1 - q)); if (i !== this.i) { this.i = i; this.boutique.image = -1; }
+    this.boutique.s = z; this.gens.forEach((a, k) => { a.cache = k !== i; a.s = a.grand * (k === i ? z : 1); });
   },
 });
 
-/* ---------------------------------------------------------------- 7. Les voisins : qui vient, qui ne vient plus */
-new Scene('voisins', {
-  fige: 0.5,
+/* ---------------------------------------------------------------- 7. La promo : son téléphone sonne, il la lit, il court au café */
+new Scene('promo', {
+  fige: 2.3,
   monter() {
-    const O = [{}, { corps: PAPIER, chapeau: D.machmoum }, null, { corps: VERT2 }, null, { corps: ROSE, chapeau: D.chechiaRose }];
-    this.gens = O.map((o, i) => o && this.acteur({ t0: i * 1.1, l: 150, h: 330, b: 0, dessin: (a, t) => { const j = sinus(t * 1.1) > 0.2; D.perso(0, 168 - Math.abs(sinus(t * 2)) * 6 - bond(a) * 0.4, 1, { t, sansOmbre: 1, humeur: j ? 'fete' : 'content', regard: [i % 3 - 1 ? -0.4 : 0.4, 0.3], g: [-54, 60], d: j ? saluer(t) : [54, 60], ...o }); } }));
-    this.patron = this.acteur({ l: 200, dessin: (a, t) => { const e = t % 6 > 3; D.patron(0, 0, 1, { t, humeur: e ? 'malin' : 'content', regard: e ? [0.6, 0.2] : [this.tel ? 0.2 : -0.9, -0.8], saut: bond(a), g: e ? [-60, 80] : [-86, -100], d: [92, -28], tientR: 0.1, tient: D.mobile(0) }); } });
-    this.chat = this.acteur({ l: 130, h: 180, b: 14, dessin: (a, t) => D.chat(0, 0, 1, t) });
+    const C = 5, cy = this.cy = (t) => t % C; // un client, une promo, une course ; puis le suivant
+    this.telephone = this.acteur({ l: 590, h: 1080, b: 30, dessin: (a, t) => {
+      const c = cy(t), o = this.ox, la = part(c, 0.25, 0.5), fin = part(c, 4.75, 4.95), p = la * (1 - fin), sonne = c > 0.25 && c < 1.5, v = sonne ? sinus(t * 60) * 7 : 0, x = D.ctx();
+      if (sonne) for (const m of [-1, 1]) for (let i = 0; i < 2; i++) { x.strokeStyle = ROSE; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(m * 150, -830, 135 + i * 46, m > 0 ? -0.95 : Math.PI + 0.35, m > 0 ? -0.35 : Math.PI + 0.95); x.stroke(); }
+      D.T(v, 0, v * 0.0016, 1, () => {
+        D.rr(-235, -900, 470, 900, 62, PAPIER, { o: ROSE2, a: 0.4, dec: 14, decC: '#000' }); D.rr(-207, -872, 414, 844, 42, VERT2, { o: '#001a11', a: 0.5, dec: 0 });
+        D.rr(-50, -56, 100, 11, 5, PAPIER, D.NU); D.mot('18:30', 0, -738, 106, PAPIER, 340);
+      });
+      // La notification : elle dépasse du téléphone, on ne voit qu'elle.
+      if (p > 0) D.T(o + v * 1.5, -566, sinus(t * 2) * 0.008, 0.7 + 0.3 * p + (c < 0.7 ? sinus(part(c, 0.4, 0.7) * Math.PI) * 0.07 : 0), () => {
+        x.globalAlpha = p; D.rr(-420, -128, 840, 256, 46, PAPIER, { plat: 1, dec: 16, decC: '#000', t: 2 });
+        D.rr(-384, -92, 92, 92, 24, VERT, D.NU); D.tasse(-342, -47, 1, ROSE);
+        D.mot('Café Yasmine', -266, -48, 44, VERT, 400, 'Figtree', 'left', 800); D.mot('maintenant', 384, -50, 30, VERT2, 200, 'Figtree', 'right', 600);
+        D.mot('Ce soir, 2 cafés', -266, 24, 70, VERT, 650, 'Figtree', 'left', 800); D.mot('pour le prix d’un.', -266, 100, 70, VERT, 650, 'Figtree', 'left', 800); x.globalAlpha = 1;
+      });
+    } });
+    this.patron = this.acteur({ l: 200, dessin: (a, t) => { const c = cy(t), la = c > 2.6 && c < 4.7; D.patron(0, 0, 1, { t, humeur: la ? 'fete' : 'content', saut: (la ? Math.abs(sinus(t * 5)) * 40 : 0) + bond(a), regard: [-0.9, 0], g: [-90, -100 + sinus(t * 9) * 14], d: la ? [88, -92] : [60, 86] }); } });
+    const habits = [{ corps: ROSE, chapeau: D.chechiaRose }, { corps: PAPIER, chapeau: D.machmoum }, { corps: ROSE2, chapeau: D.cheveux }];
+    this.client = this.acteur({ l: 200, dessin: (a, t) => {
+      const c = cy(t), h = habits[Math.floor(t / C) % 3], marche = c < 0.35 || (c > 1.5 && c < 3), fete = c >= 3;
+      D.perso(0, 0, 1, { t, ...h, humeur: c < 0.45 ? 'content' : c < 1 ? 'choc' : 'fete', marche: marche ? t * 2.1 : undefined, foulee: 80, penche: c > 1.5 && c < 3 ? 0.2 : 0, regard: c > 0.35 && c < 1.5 ? [0.3, -1] : [0.9, 0], saut: bond(a) + (c > 1 && c < 1.5 ? sinus(part(c, 1, 1.5) * Math.PI) * 60 : fete ? Math.abs(sinus(t * 5 + 1)) * 40 : 0), g: marche ? undefined : [-88, c < 1 ? 20 : -84], d: marche && c > 1 ? [92, -30] : marche ? undefined : [88, c < 1 ? 0 : -84], tient: c > 1.5 ? D.mobile(1) : undefined, tientR: 0.15 });
+    } });
   },
   placer(s) {
-    const { W, jeu, sol, tel } = s; this.F = $$('.fenetres li', s.el).map((li) => { const b = s.boite(li), t = s.boite(li.firstElementChild).y; const h = t - b.y - 14, w = Math.min(b.w * 0.8, h * 0.86, 300); return { x: b.x + b.w / 2 - w / 2, w, y: b.y + h, h, b }; });
-    this.gens.forEach((a, i) => { const f = this.F[i]; if (a) Object.assign(a, { x: f.x + f.w / 2, y: f.y - 5, s: Math.min(f.h * 0.8 / 260, f.w / 200) }); });
-    Object.assign(this.patron, tel ? { x: W * 0.5, y: sol + 24, s: Math.min(jeu.h * 0.27 / 420, 0.8) } : { x: W - s.marge - 300, y: sol + 40, s: Math.min(jeu.h * 0.88 / 420, 1.5) }); Object.assign(this.chat, { x: tel ? W * 0.2 : W - s.marge - 640, y: sol + 4, s: tel ? 0.62 : 0.9 });
+    const { W, jeu, sol, tel } = s, h = sol - jeu.y + (tel ? 10 : 60), e = Math.min(h / 960, tel ? (W - 50) / 900 : 1.2); this.ox = tel ? 104 : 60;
+    Object.assign(this.telephone, { x: tel ? 24 + 328 * e : W * 0.27, y: sol + 20, s: e });
+    const bh = tel ? Math.min(h * 0.43, 440) : Math.min(h * 0.84, 620), bw = bh * (tel ? 0.98 : 1); this.B = { x: tel ? W - bw - 26 : W - s.marge - bw, y: sol - bh, w: bw, h: bh };
+    const sp = tel ? Math.min(h * 0.33 / 420, 0.8) : Math.min(h * 0.62 / 420, 1.15);
+    Object.assign(this.patron, { x: tel ? W - 120 : this.B.x + bw * 0.16, y: sol + 34, s: sp }); Object.assign(this.client, { s: sp, y: sol + 46 });
+    this.X = [-180, this.telephone.x + (tel ? -20 : 235 * e + 330), this.patron.x - (tel ? 235 : 330)]; this.vie(s, this.fige);
   },
   decor() {
-    const { W, H, sol, jeu, tel, F } = this, g = D.ctx(); D.fond(ROSE, W, H); D.soleil(W * (tel ? 0.5 : 0.82), sol, '#F78DB6', 18, W + H, 0.1);
-    const x0 = Math.min(...F.map((f) => f.b.x)) - 30, x1 = Math.max(...F.map((f) => f.b.r)) + 30, y0 = F[0].b.y - 46;
-    if (!tel) for (let i = 0; i < 4; i++) D.maison(x1 + 20 + i * 210, sol + 4, 190, jeu.h * (0.4 + has(i) * 0.25), i % 2 ? ROSE3 : PALE, ROSE2);
-    D.rond((x0 + x1) / 2, y0 + 10, Math.min(90, (y0 - jeu.y + 60)), PAPIER, { o: ROSE2 }); D.rr(x0, y0, x1 - x0, sol - y0 + 10, 8, PAPIER, { o: ROSE2, a: 0.5 }); D.rr(x0 - 16, y0 - 12, x1 - x0 + 32, 32, 8, PALE, D.NU);
-    if (tel) { const h = sol - Math.max(...F.map((f) => f.b.b)) - 24; D.porte(x1 - 230, sol, 170, h, VERT2); }
-    F.forEach((f, i) => {
-      const vide = i === 2 || i === 4, p = D.formeArche(f.x, f.y, f.w, f.h); D.f(p, vide ? ROSE3 : VERT2, { b: [f.x, f.y - f.h, f.w, f.h], o: vide ? ROSE2 : '#000', a: 0.5, dec: 5 });
-      if (vide) { g.save(); g.clip(p); for (let y = f.y - f.h + 16; y < f.y; y += 26) D.trait([[f.x + 14, y], [f.x + f.w - 14, y]], 9, ROSE2); g.restore(); D.trait([[f.x + f.w / 2, f.y - f.h], [f.x + f.w / 2, f.y]], 7, PAPIER); }
-      D.rr(f.x - 14, f.y - 6, f.w + 28, 18, 5, vide ? ROSE3 : ROSE, { plat: 1, dec: 3 });
-    });
-    D.route(sol, W, H);
+    const { W, H, sol, jeu, tel, B } = this; D.fond(VERT, W, H); D.zellige(NUIT, 216, 0, 0, W, sol);
+    const n = tel ? 5 : 11, p = W / (n - 0.4); for (let i = 0; i < n; i++) D.maison(-p * 0.3 + i * p, sol + 4, p * 0.92, jeu.h * ((tel ? 0.16 : 0.24) + has(i + 4) * 0.16), i % 2 ? VERT2 : NUIT, '#062b1f', i % 3 ? 0 : NUIT);
+    D.boutique(B.x, B.y, B.w, B.h, ['Café Yasmine', 'قهوة'], PALE, VERT2, PAPIER, { enseigne: '#EC2020' }); D.route(sol, W, H); D.rr(-40, sol - 4, W + 80, 16, 4, ROSE, D.NU);
   },
+  /** Il arrive devant le téléphone, lit, puis court chez le patron. Il sort ensuite par la droite et un autre prend sa place. */
+  vie(s, t) { const c = this.cy(t), X = this.X, q = part(c, 1.5, 3), d = part(c, 4.5, 5); this.client.x = c < 1.5 ? mix(X[0], X[1], part(c, 0, 0.35)) : mix(X[1], X[2], q * q * (3 - 2 * q)); this.client.cache = d > 0.3; this.client.vif = c < 0.35 || (c > 1.5 && c < 3); this.telephone.vif = c < 1.5; },
 });
 
-/* ---------------------------------------------------------------- 8. Habillez-le : son corps est la carte, et l'enseigne suit */
+/* ---------------------------------------------------------------- 8. Habillez-le : son corps est la carte */
 const habiller = new Scene('habiller', {
   monter() {
-    this.boutique = this.acteur({ b: 16, dessin: (a) => { const c = teinte(); D.boutique(30 - a.l, 30 - a.h, 2 * a.l - 60, a.h - 30, $('#g-nom').textContent, PALE, c, PAPIER, { enseigne: c, vitre: PAPIER }); } });
     this.client = this.acteur({ l: 200, h: 420, dessin: (a, t) => { const j = a.joie || 0; D.perso(0, 0, 1, { t: j ? 0.5 : t, vie: 0.4, corps: teinte(), peau: teinte(), sansOmbre: 0, humeur: j ? 'fete' : 'content', regard: [sinus(t * 0.9) * 0.5, 0.35], bras: 1, g: j ? [-90, -80] : [-66, 70 + sinus(t * 3) * 5], d: j ? [90, -80] : saluer(t, 6) }); } });
-    this.cote = [0, 1].map((i) => this.acteur({ t0: i * 0.7, dessin: (a, t) => (i ? D.perso : D.patron)(0, 0, 1, { t, humeur: this.client.joie ? 'fete' : 'content', regard: [this.tel === !i ? 0.9 : -0.9, 0], saut: (this.client.joie || 0) * 40 + bond(a), chapeau: i ? D.machmoum : undefined, [this.tel ? 'd' : 'g']: i ? undefined : [this.tel ? 96 : -96, -10 + sinus(t * 4) * 8] }) }));
   },
   /** Sa taille suit la place libre. On la règle avant de mesurer le reste. */
-  avant(s) { const g = $('#grand'); g.style.width = '60px'; const h = s.jeuEl.clientHeight; const l = s.tel ? borne(h * 0.262, 78, 150) : borne(h * 0.31, 92, 200); g.style.width = `${l}px`; g.style.fontSize = `${l * 0.116}px`; },
+  avant(s) { const g = $('#grand'); g.style.width = '60px'; const h = s.jeuEl.clientHeight; const l = s.tel ? borne(h * 0.275, 80, 190) : borne(h * 0.305, 94, 220); g.style.width = `${l}px`; g.style.fontSize = `${l * 0.116}px`; },
   placer(s) {
-    const { W, jeu, sol, tel } = s, b = s.boite($('#grand')); Object.assign(this.client, { x: b.x + b.w / 2, y: b.b, s: b.w / 116 });
-    // L'enseigne reste lisible : au-dessus de sa tête au téléphone, à côté de lui à l'ordinateur.
-    Object.assign(this.boutique, { x: tel ? W / 2 : W * 0.57, y: sol + 4, l: tel ? Math.min(W * 0.47, 540) : 530, h: jeu.h + 24 });
-    this.cote.forEach((a, i) => Object.assign(a, { x: tel ? W / 2 + (i ? 1 : -1) * 400 : i ? W * 0.075 : W * 0.89, y: sol + 30, s: Math.min(jeu.h * (tel ? 0.42 : 0.7) / 420, tel ? 0.85 : 1.3) }));
+    const b = s.boite($('#grand')); Object.assign(this.client, { x: b.x + b.w / 2, y: b.b, s: b.w / 116 });
   },
-  decor() { const { W, H, sol, jeu, tel } = this; D.fond(PAPIER, W, H); D.pois(PALE, 108, 9, W, H); const n = tel ? 5 : 9, p = W / (n - 0.4); for (let i = 0; i < n; i++) D.maison(-p * 0.3 + i * p, sol + 4, p * 0.92, jeu.h * (0.46 + has(i + 9) * 0.3), i % 2 ? PALE : ROSE3, ROSE2); D.route(sol, W, H); },
+  // Un rond, lui, et rien d'autre : on ne regarde que la carte.
+  decor() { const { W, H, sol, jeu, client } = this; D.fond(PAPIER, W, H); D.rond(client.x, sol - jeu.h * 0.46, Math.min(jeu.h * 0.6, W * 0.47), PALE, { o: ROSE2, a: 0.5, dec: 0 }); D.route(sol, W, H); },
   vie() { $('#grand').style.transform = `translateY(${-(this.saute || 0)}px)`; this.client.y = this.pied - (this.saute || 0) / this.k; },
   jouer() { this.pied = this.client.y; },
   apres() { this.pied = this.client.y; },
@@ -1083,17 +1093,16 @@ let couleur = 'violet';
 function teinte() { return { noir: '#18181B', bleu: '#1E40AF', vert: '#15803D', rouge: '#B91C1C', violet: '#7E22CE', orange: '#BE460A' }[couleur]; }
 
 (() => {
-  const nom = $('#r-nom'), but = $('#r-but'), pas = $$('[data-pas]'), e = { but: 10 };
+  const nom = $('#r-nom'), BUT = 10, FAITS = 3;
   const TEINTES = [['Noir', 'noir'], ['Bleu', 'bleu'], ['Vert', 'vert'], ['Rouge', 'rouge'], ['Violet', 'violet'], ['Orange', 'orange']];
   $('#teintes').innerHTML = TEINTES.map(([t, id]) => `<input type="radio" name="teinte" id="t-${id}" value="${id}"${id === couleur ? ' checked' : ''}><label for="t-${id}" style="--c:var(--${id}-wallet)"><span class="visually-hidden">${t}</span></label>`).join('');
   const ecrire = () => {
-    const n = nom.value.trim() || 'Votre commerce', faits = Math.min(3, e.but - 1);
-    $('#g-nom').textContent = n; $('#g-compte').textContent = `${faits}/${e.but}`;
-    $('#g-ronds').innerHTML = Array.from({ length: e.but }, (_, k) => `<i${k < faits ? ' class="on"' : ''}></i>`).join('');
-    but.textContent = e.but; pas[0].disabled = e.but <= 4; pas[1].disabled = e.but >= 12;
-    if (habiller.prete) { habiller.client.dessiner(habiller.fige); habiller.boutique.dessiner(1); }
+    const n = nom.value.trim() || 'Votre commerce';
+    $('#g-nom').textContent = n; $('#g-compte').textContent = `${FAITS}/${BUT}`;
+    $('#g-ronds').innerHTML = Array.from({ length: BUT }, (_, k) => `<i${k < FAITS ? ' class="on"' : ''}></i>`).join('');
+    if (habiller.prete) habiller.client.dessiner(habiller.fige);
   };
-  /** Il a changé d'habit : il saute de joie, et la rue avec lui. */
+  /** Il a changé d'habit : il saute de joie. */
   const changer = () => {
     ecrire(); if (calme || !habiller.prete) return;
     gsap.killTweensOf(habiller); habiller.client.joie = 1;
@@ -1103,16 +1112,15 @@ function teinte() { return { noir: '#18181B', bleu: '#1E40AF', vert: '#15803D', 
   /** La carte réglée part avec lui jusqu'à la création du commerce. Le nom d'exemple, lui, reste ici : personne ne l'a choisi. */
   let touche = false;
   const emporter = () => {
-    const n = nom.value.trim(), q = new URLSearchParams({ couleur, tampons: e.but });
+    const n = nom.value.trim(), q = new URLSearchParams({ couleur });
     if (n && n !== nom.defaultValue) q.set('nom', n);
     $$('[data-lien="creer"]').forEach((a) => { if (touche || a.classList.contains('je-la-veux')) a.href = `${ADRESSES.creer}?${q}`; });
   };
   const reglages = $('#reglages');
   reglages.addEventListener('submit', (ev) => { ev.preventDefault(); nom.blur(); });
-  ['input', 'change', 'click'].forEach((quoi) => reglages.addEventListener(quoi, (ev) => { if (quoi !== 'click' || ev.target.closest('[data-pas]')) { touche = true; emporter(); } }));
+  ['input', 'change'].forEach((quoi) => reglages.addEventListener(quoi, () => { touche = true; emporter(); }));
   nom.addEventListener('input', ecrire);
   $('#teintes').addEventListener('change', (ev) => { couleur = ev.target.value; changer(); });
-  pas.forEach((b) => b.addEventListener('click', () => { e.but = borne(e.but + Number(b.dataset.pas), 4, 12); ecrire(); }));
   ecrire(); emporter();
 })();
 
